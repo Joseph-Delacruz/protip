@@ -1,0 +1,81 @@
+<div class="customers-container">
+
+  <div class="title-section">
+    <div>
+      <h2>Clientes</h2>
+      <p>Gestión de clientes e historial de compras</p>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <input [(ngModel)]="newCustomer.name" placeholder="Nombre completo">
+    <input [(ngModel)]="newCustomer.email" placeholder="Correo">
+    <input [(ngModel)]="newCustomer.dni" placeholder="DNI">
+    <input [(ngModel)]="newCustomer.phone" placeholder="Número">
+
+    <button (click)="addCustomer()">
+      + Add Client
+    </button>
+  </div>
+
+  <div class="search-section">
+    <input
+      [(ngModel)]="searchText"
+      placeholder="Buscar por nombre, correo, DNI o número..."
+    />
+  </div>
+
+  <div
+    class="customer-card"
+    *ngFor="let customer of filteredCustomers"
+  >
+
+    <div class="customer-info">
+      <h3>{{ customer.name }}</h3>
+      <p>{{ customer.email }}</p>
+      <p>DNI: {{ customer.dni }}</p>
+      <p>Teléfono: {{ customer.phone }}</p>
+      <p>Total Comprado: <strong>S/. {{ customer.total }}</strong></p>
+      <p>
+        Estado:
+        {{ customer.deleted ? 'Eliminado' : 'Activo' }}
+      </p>
+
+      <div class="actions">
+        <button (click)="deleteCustomer(customer)">
+          Eliminar
+        </button>
+
+        <button (click)="restoreCustomer(customer)">
+          Restaurar
+        </button>
+      </div>
+    </div>
+
+    <div class="history-section">
+      <h4>Historial de Compras</h4>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Precio Final</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of customer.history">
+            <td>{{ item.product }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>S/. {{ item.unitPrice }}</td>
+            <td>S/. {{ item.finalPrice }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

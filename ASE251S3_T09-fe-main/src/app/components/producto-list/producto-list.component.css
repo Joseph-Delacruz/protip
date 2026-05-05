@@ -1,0 +1,92 @@
+.products-container {
+  padding: 30px 40px;
+}
+
+.title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.edit-btn {
+  background: #1565c0;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+.form-section {
+  background: linear-gradient(135deg, #ffffff, #f8fff8);
+  padding: 24px;
+  border-radius: 16px;
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.search-section {
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  background: linear-gradient(135deg, #ffffff, #f8fff8);
+  border-radius: 14px;
+  overflow: hidden;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f7fff7;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  width: 500px;
+  background: linear-gradient(135deg, #ffffff, #f8fff8);
+  padding: 30px;
+  border-radius: 18px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.save-btn {
+  background: #2e7d32;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+
+.cancel-btn {
+  background: #e53935;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+}

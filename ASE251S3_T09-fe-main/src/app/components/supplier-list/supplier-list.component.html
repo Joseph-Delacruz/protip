@@ -1,0 +1,66 @@
+<div class="suppliers-container">
+
+  <div class="title-section">
+    <div>
+      <h2>Proveedores</h2>
+      <p>Gestión de proveedores agrícolas</p>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <input [(ngModel)]="newSupplier.firstName" placeholder="Nombre">
+    <input [(ngModel)]="newSupplier.lastName" placeholder="Apellido">
+    <input [(ngModel)]="newSupplier.phone" placeholder="Número">
+    <input [(ngModel)]="newSupplier.email" placeholder="Correo">
+    <input [(ngModel)]="newSupplier.product" placeholder="Producto">
+    <input [(ngModel)]="newSupplier.price" type="number" placeholder="Precio">
+
+    <button (click)="addSupplier()">
+      + Add Supplier
+    </button>
+  </div>
+
+  <div class="search-section">
+    <input
+      [(ngModel)]="searchText"
+      placeholder="Buscar por nombre, correo, teléfono o producto..."
+    />
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Proveedor</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let supplier of filteredSuppliers">
+        <td>{{ supplier.firstName }} {{ supplier.lastName }}</td>
+        <td>{{ supplier.phone }}</td>
+        <td>{{ supplier.email }}</td>
+        <td>{{ supplier.product }}</td>
+        <td>S/. {{ supplier.price }}</td>
+        <td>
+          {{ supplier.deleted ? 'Eliminado' : 'Activo' }}
+        </td>
+        <td>
+          <button (click)="deleteSupplier(supplier)">
+            Eliminar
+          </button>
+
+          <button (click)="restoreSupplier(supplier)">
+            Restaurar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

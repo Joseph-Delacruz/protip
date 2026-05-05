@@ -1,0 +1,91 @@
+<div class="orders-container">
+
+  <div class="title-section">
+    <div>
+      <h2>Pedidos Agrícolas</h2>
+      <p>Gestión de ventas y pedidos de productos agrícolas</p>
+    </div>
+  </div>
+
+  <div class="form-section">
+
+    <input
+      type="text"
+      placeholder="Nombre del cliente"
+      [(ngModel)]="pedido.cliente"
+    />
+
+    <select [(ngModel)]="pedido.producto">
+      <option value="">Seleccionar producto</option>
+      <option>Urea Agrícola</option>
+      <option>Fertilizante NPK</option>
+      <option>Semilla de Maíz</option>
+      <option>Fungicida Premium</option>
+      <option>Herbicida Total</option>
+      <option>Insecticida Profesional</option>
+      <option>Abono Orgánico</option>
+      <option>Sulfato de Potasio</option>
+    </select>
+
+    <input
+      type="number"
+      placeholder="Cantidad"
+      [(ngModel)]="pedido.cantidad"
+    />
+
+    <input
+      type="number"
+      placeholder="Precio Unitario"
+      [(ngModel)]="pedido.precioUnitario"
+    />
+
+    <input
+      type="date"
+      [(ngModel)]="pedido.fecha"
+    />
+
+    <button (click)="guardarPedido()">
+      + Registrar Pedido
+    </button>
+
+  </div>
+
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Buscar pedido por cliente o producto..."
+      [(ngModel)]="searchText"
+    />
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Total</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of pedidosFiltrados()">
+        <td>{{ item.cliente }}</td>
+        <td>{{ item.producto }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>S/. {{ item.precioUnitario }}</td>
+        <td>S/. {{ item.cantidad * item.precioUnitario }}</td>
+        <td>{{ item.fecha }}</td>
+        <td>
+          <span class="status active">
+            Registrado
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

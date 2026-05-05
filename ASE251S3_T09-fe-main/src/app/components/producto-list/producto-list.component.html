@@ -1,0 +1,73 @@
+<div class="products-container">
+
+  <div class="title-section">
+    <div>
+      <h2>Productos</h2>
+      <p>Gestión de inventario agrícola</p>
+    </div>
+
+    <button class="add-btn" (click)="toggleForm()">
+      + Add Product
+    </button>
+  </div>
+
+  <div class="form-section" *ngIf="showForm">
+    <input [(ngModel)]="newProduct.name" placeholder="Nombre del producto">
+    <input [(ngModel)]="newProduct.category" placeholder="Categoría">
+    <input [(ngModel)]="newProduct.stock" type="number" placeholder="Stock">
+    <input [(ngModel)]="newProduct.price" type="number" placeholder="Precio">
+
+    <button class="save-btn" (click)="addOrUpdateProduct()">
+      Guardar
+    </button>
+  </div>
+
+  <div class="search-section">
+    <input [(ngModel)]="searchText" placeholder="Buscar producto...">
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Categoría</th>
+        <th>Stock</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let product of filteredProducts; let i = index">
+        <td>{{ product.name }}</td>
+        <td>{{ product.category }}</td>
+        <td>{{ product.stock }}</td>
+        <td>S/. {{ product.price }}</td>
+        <td>{{ product.deleted ? 'Eliminado' : 'Activo' }}</td>
+        <td>
+          <button class="edit-btn" (click)="openEditModal(product, i)">Editar</button>
+          <button (click)="deleteProduct(product)">Eliminar</button>
+          <button (click)="restoreProduct(product)">Restaurar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="modal-backdrop" *ngIf="showEditModal">
+    <div class="modal-box">
+      <h3>Actualizar Producto</h3>
+
+      <input [(ngModel)]="newProduct.name" placeholder="Nombre">
+      <input [(ngModel)]="newProduct.category" placeholder="Categoría">
+      <input [(ngModel)]="newProduct.stock" type="number" placeholder="Stock">
+      <input [(ngModel)]="newProduct.price" type="number" placeholder="Precio">
+
+      <div class="modal-actions">
+        <button class="save-btn" (click)="addOrUpdateProduct(); closeEditModal()">Guardar</button>
+        <button class="cancel-btn" (click)="closeEditModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
